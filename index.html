@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Premier Party Inflatables</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Nunito', sans-serif; background: #d4eeff; overflow-x: hidden; }
+
+    /* ===== SKY & CLOUDS ===== */
+    .sky-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(180deg, #b8e0f7 0%, #d4eeff 50%, #e8f5ff 100%);
+      z-index: -2;
+    }
+    .cloud {
+      position: fixed; background: white; border-radius: 50px;
+      opacity: 0.82; z-index: -1; animation: floatCloud linear infinite;
+    }
+    .cloud::before, .cloud::after { content:''; position:absolute; background:white; border-radius:50%; }
+    .cloud-1  { width:220px; height:65px; top: 6%; animation-duration:42s; animation-delay:  0s; left:-240px; }
+    .cloud-1::before { width:110px; height:90px;  top:-46px; left:32px; }
+    .cloud-1::after  { width: 75px; height:68px;  top:-34px; left:118px; }
+    .cloud-2  { width:160px; height:48px; top:17%; animation-duration:57s; animation-delay:-16s; left:-180px; }
+    .cloud-2::before { width: 82px; height:68px;  top:-36px; left:22px; }
+    .cloud-2::after  { width: 58px; height:52px;  top:-27px; left:84px; }
+    .cloud-3  { width:195px; height:58px; top:34%; animation-duration:50s; animation-delay:-30s; left:-215px; }
+    .cloud-3::before { width: 98px; height:80px;  top:-41px; left:27px; }
+    .cloud-3::after  { width: 70px; height:59px;  top:-31px; left:102px; }
+    .cloud-4  { width:140px; height:42px; top:53%; animation-duration:65s; animation-delay: -9s; left:-160px; }
+    .cloud-4::before { width: 72px; height:60px;  top:-32px; left:16px; }
+    .cloud-4::after  { width: 52px; height:44px;  top:-23px; left:73px; }
+    .cloud-5  { width:240px; height:70px; top:71%; animation-duration:46s; animation-delay:-38s; left:-260px; }
+    .cloud-5::before { width:118px; height:94px;  top:-48px; left:38px; }
+    .cloud-5::after  { width: 80px; height:68px;  top:-35px; left:124px; }
+    .cloud-6  { width:170px; height:52px; top:87%; animation-duration:54s; animation-delay:-22s; left:-190px; }
+    .cloud-6::before { width: 88px; height:72px;  top:-38px; left:24px; }
+    .cloud-6::after  { width: 62px; height:54px;  top:-28px; left:92px; }
+    @keyframes floatCloud { 0%{transform:translateX(0)} 100%{transform:translateX(110vw)} }
+
+    /* ===== NAV ===== */
+    nav {
+      background: linear-gradient(135deg, #e8453c, #ff6b35);
+      padding: 12px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+      position: sticky; top: 0; z-index: 200;
+    }
+
+    /* ===== LOGO ===== */
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+    /* The icon is a white badge so it pops on the red nav */
+    .logo-icon-svg { width: 58px; height: 58px; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.18)); }
+    .logo-wordmark {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+    }
+    .logo-wordmark .wm-eyebrow {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #ffe566;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    .logo-wordmark .wm-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .logo-wordmark .wm-tag {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+    }
+
+    .nav-links { display:flex; gap:28px; list-style:none; }
+    .nav-links a { color:rgba(255,255,255,.92); text-decoration:none; font-weight:800; font-size:.95rem; letter-spacing:.5px; transition:color .2s; }
+    .nav-links a:hover { color:#ffe566; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      /* Let the animated sky/clouds show through */
+    }
+    /* Decorative balloon shapes floating in hero */
+    .hero-deco {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .hero-deco span {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.12;
+      animation: floatBalloon ease-in-out infinite;
+    }
+    .hero-deco span:nth-child(1){ width:260px;height:260px;background:#e8453c;left:-60px;top:10%;animation-duration:7s;animation-delay:0s; }
+    .hero-deco span:nth-child(2){ width:180px;height:180px;background:#ffe566;right:-40px;top:30%;animation-duration:9s;animation-delay:-2s; }
+    .hero-deco span:nth-child(3){ width:120px;height:120px;background:#4ecdc4;left:15%;bottom:15%;animation-duration:6s;animation-delay:-4s; }
+    .hero-deco span:nth-child(4){ width:90px;height:90px;background:#ff6b35;right:20%;bottom:20%;animation-duration:8s;animation-delay:-1s; }
+    .hero-deco span:nth-child(5){ width:200px;height:200px;background:#e8453c;right:5%;top:-30px;animation-duration:11s;animation-delay:-5s; }
+    @keyframes floatBalloon {
+      0%,100%{ transform:translateY(0) scale(1); }
+      50%    { transform:translateY(-28px) scale(1.04); }
+    }
+
+    /* Central content card — frosted glass */
+    .hero-card {
+      position: relative; z-index: 2;
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 32px;
+      padding: 56px 60px;
+      max-width: 720px;
+      margin: 40px 24px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.10), 0 4px 16px rgba(232,69,60,0.08);
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #e8453c;
+      color: white; font-weight: 800; font-size: .76rem;
+      padding: 7px 20px; border-radius: 40px;
+      text-transform: uppercase; letter-spacing: 2px; margin-bottom: 22px;
+    }
+    .hero-tag .tag-dot { width: 7px; height: 7px; background: #ffe566; border-radius: 50%; }
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      color: #1a252f;
+      line-height: 1.08; margin-bottom: 18px;
+    }
+    .hero h1 span { color: #e8453c; }
+    .hero .hero-sub {
+      font-size: 1.08rem; color: #444;
+      line-height: 1.75; margin-bottom: 14px; font-weight: 600;
+      max-width: 540px; margin-left: auto; margin-right: auto;
+    }
+    .hero .family-badge {
+      display: inline-block;
+      background: #fff8dc;
+      border: 2px solid #ffe566;
+      color: #b8860b;
+      font-weight: 800; font-size: 0.78rem;
+      padding: 6px 18px; border-radius: 30px;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      margin-bottom: 30px;
+    }
+    .hero-actions { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+    .btn-red {
+      background:linear-gradient(135deg,#e8453c,#ff6b35); color:white;
+      font-family:'Fredoka One',cursive; font-size:1.15rem;
+      padding:15px 42px; border-radius:50px; border:none; cursor:pointer;
+      text-decoration:none; box-shadow:0 6px 24px rgba(232,69,60,.5);
+      transition:transform .2s,box-shadow .2s; display:inline-block;
+    }
+    .btn-red:hover { transform:translateY(-3px); box-shadow:0 12px 34px rgba(232,69,60,.58); }
+    .btn-outline {
+      background: transparent; color: #1a252f;
+      font-family:'Fredoka One',cursive; font-size:1.15rem;
+      padding:13px 38px; border-radius:50px; border:2px solid #1a252f;
+      cursor:pointer; text-decoration:none;
+      transition:background .2s, color .2s; display:inline-block;
+    }
+    .btn-outline:hover { background: #1a252f; color: white; }
+
+    /* ===== STAT BAR ===== */
+    .stat-bar {
+      background: white;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      position: relative; z-index: 10;
+    }
+    .stat-bar-inner {
+      display: flex;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .stat-item {
+      flex: 1;
+      padding: 24px 20px;
+      text-align: center;
+      border-right: 1px solid #f0f0f0;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2rem;
+      color: #e8453c;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== YELLOW STRIPE ===== */
+    .stripe { height:7px; background:linear-gradient(90deg,#ffe566,#ffce00,#ffe566); }
+
+    /* ===== SECTIONS ===== */
+    section { padding:80px 24px; }
+    .section-head { text-align:center; margin-bottom:56px; }
+    .section-head h2 {
+      font-family:'Fredoka One',cursive;
+      font-size:clamp(2rem,4vw,2.9rem);
+      color:#1a252f; margin-bottom:10px;
+    }
+    .section-head h2 span { color: #e8453c; }
+    .section-head .sub {
+      color:#555; font-weight:700; font-size:1rem;
+      display:inline-block; background:rgba(255,255,255,.8);
+      padding:8px 24px; border-radius:40px;
+    }
+
+    /* ===== CARDS ===== */
+    .rentals-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+      gap:32px; max-width:1120px; margin:0 auto;
+    }
+    .rental-card {
+      background:white; border-radius:22px; overflow:hidden;
+      box-shadow:0 6px 28px rgba(0,0,0,.09);
+      transition:transform .28s,box-shadow .28s;
+    }
+    .rental-card:hover { transform:translateY(-9px); box-shadow:0 22px 50px rgba(0,0,0,.15); }
+    .card-img-wrap { position:relative; }
+    .card-img { width:100%; height:230px; object-fit:cover; display:block; }
+    .card-badge {
+      position:absolute; top:14px; left:14px;
+      background:#e8453c; color:white;
+      font-weight:800; font-size:.74rem;
+      padding:5px 14px; border-radius:30px;
+      text-transform:uppercase; letter-spacing:1px;
+      box-shadow: 0 2px 8px rgba(232,69,60,0.4);
+    }
+    .card-body { padding:22px 24px 26px; }
+    .card-body h3 { font-family:'Fredoka One',cursive; font-size:1.45rem; color:#1a252f; margin-bottom:10px; }
+    .card-body p { color:#666; font-size:.93rem; line-height:1.68; margin-bottom:16px; }
+    .card-features { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:20px; }
+    .chip {
+      background:#eef7ff; color:#1a5276;
+      font-size:.78rem; font-weight:700;
+      padding:5px 12px; border-radius:30px; border:1px solid #c5dff0;
+    }
+    .book-btn {
+      width:100%; background:linear-gradient(135deg,#e8453c,#ff6b35); color:white;
+      font-family:'Fredoka One',cursive; font-size:1.05rem;
+      padding:13px; border-radius:14px; border:none; cursor:pointer;
+      transition:opacity .2s,transform .2s; letter-spacing:.5px;
+    }
+    .book-btn:hover { opacity:.9; transform:scale(1.02); }
+
+    /* ===== WHY US ===== */
+    .why-section {
+      background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+      padding:80px 24px;
+    }
+    .why-section .section-head h2 { color: white; }
+    .why-section .section-head h2 span { color: #ffe566; }
+    .why-section .section-head .sub { background:rgba(255,255,255,.1); color:rgba(255,255,255,.8); }
+
+    .why-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:24px; max-width:980px; margin:0 auto;
+    }
+    .why-card {
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:20px; padding:32px 24px; text-align:center; color:white;
+      transition:background .25s, transform .25s;
+    }
+    .why-card:hover { background:rgba(255,255,255,.13); transform:translateY(-4px); }
+    .why-icon-wrap {
+      width:60px; height:60px;
+      background: linear-gradient(135deg, #e8453c, #ff6b35);
+      border-radius:16px;
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 16px;
+      box-shadow: 0 4px 16px rgba(232,69,60,0.4);
+    }
+    .why-icon-wrap svg { width:28px; height:28px; fill:white; }
+    .why-card h3 { font-family:'Fredoka One',cursive; font-size:1.2rem; margin-bottom:9px; color:white; }
+    .why-card p { font-size:.88rem; color:rgba(255,255,255,.72); line-height:1.65; }
+
+    /* Family Owned Banner */
+    .family-banner {
+      background: linear-gradient(135deg, #e8453c, #ff6b35);
+      padding: 40px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .family-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .family-banner-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .family-icon-circle {
+      width: 72px; height: 72px;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .family-icon-circle svg { width: 34px; height: 34px; fill: white; }
+    .family-text { text-align: left; }
+    .family-text h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8rem;
+      color: white;
+      margin-bottom: 4px;
+    }
+    .family-text p {
+      color: rgba(255,255,255,0.88);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    /* ===== BOOKING ===== */
+    .booking-section { padding:80px 24px; }
+    .booking-wrap {
+      max-width:700px; margin:0 auto; background:white;
+      border-radius:28px; padding:44px 48px;
+      box-shadow:0 16px 56px rgba(0,0,0,.12); border-top:6px solid #e8453c;
+    }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .form-group { margin-bottom:18px; }
+    .form-group label {
+      display:block; font-weight:800; color:#2c3e50;
+      font-size:.82rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:7px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width:100%; padding:13px 16px; border:2px solid #e8e8e8;
+      border-radius:12px; font-family:'Nunito',sans-serif; font-size:.95rem;
+      color:#2c3e50; background:#fafafa; transition:border-color .2s,box-shadow .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline:none; border-color:#e8453c;
+      box-shadow:0 0 0 3px rgba(232,69,60,.1); background:white;
+    }
+    .form-group textarea { resize:vertical; min-height:105px; }
+    .submit-btn {
+      width:100%; background:linear-gradient(135deg,#e8453c,#ff6b35); color:white;
+      font-family:'Fredoka One',cursive; font-size:1.25rem;
+      padding:16px; border-radius:16px; border:none; cursor:pointer;
+      box-shadow:0 6px 22px rgba(232,69,60,.38);
+      transition:transform .2s,box-shadow .2s; margin-top:6px; letter-spacing:.5px;
+    }
+    .submit-btn:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(232,69,60,.48); }
+    .form-note { text-align:center; color:#aaa; font-size:.85rem; margin-top:14px; }
+    .form-note a { color:#e8453c; font-weight:700; text-decoration:none; }
+
+    /* ===== CONTACT ===== */
+    .contact-section { background:#1a252f; padding:64px 24px; text-align:center; }
+    .contact-section h2 {
+      font-family:'Fredoka One',cursive; font-size:2.1rem; color:#ffffff; margin-bottom:8px;
+    }
+    .contact-section h2 span { color: #ffe566; }
+    .contact-section .contact-sub {
+      color: rgba(255,255,255,.5); font-size:.9rem; font-weight:700;
+      margin-bottom: 40px;
+    }
+    .contact-items { display:flex; justify-content:center; gap:40px; flex-wrap:wrap; }
+    .contact-item { display:flex; align-items:center; gap:16px; }
+    .ci-dot {
+      width:52px; height:52px; background: linear-gradient(135deg,#e8453c,#ff6b35);
+      border-radius:14px;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+      box-shadow: 0 4px 14px rgba(232,69,60,.35);
+    }
+    .ci-dot svg { width:24px; height:24px; fill:white; }
+    .ci-label { text-align:left; }
+    .ci-label span { display:block; color:#7f8c8d; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:3px; }
+    .ci-label a, .ci-label strong { color:white; font-size:1.1rem; font-weight:700; text-decoration:none; }
+    .ci-label a:hover { color:#ffe566; }
+
+    /* ===== AREAS ===== */
+    .areas-bar { background:rgba(255,255,255,.65); backdrop-filter:blur(6px); padding:32px 24px; text-align:center; }
+    .areas-bar h3 { font-family:'Fredoka One',cursive; font-size:1.3rem; color:#1a252f; margin-bottom:14px; }
+    .area-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:700px; margin:0 auto; }
+    .area-chip { background:white; border:2px solid #dde8f0; color:#1a5276; font-weight:700; font-size:.88rem; padding:7px 18px; border-radius:40px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+
+    /* ===== FOOTER ===== */
+    footer { background:#111a22; color:#444; text-align:center; padding:26px; font-size:.88rem; }
+    footer strong { color:#777; }
+
+    /* ===== MODAL ===== */
+    #successModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:999; align-items:center; justify-content:center; }
+    #successModal.show { display:flex; }
+    .modal-box {
+      background:white; border-radius:24px; padding:44px 36px; text-align:center;
+      max-width:380px; width:92%; box-shadow:0 24px 60px rgba(0,0,0,.3);
+      animation:popIn .35s cubic-bezier(.175,.885,.32,1.275);
+    }
+    @keyframes popIn { from{transform:scale(.7);opacity:0} to{transform:scale(1);opacity:1} }
+    .m-check {
+      width:68px; height:68px; background:linear-gradient(135deg,#e8453c,#ff6b35);
+      border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 18px;
+    }
+    .m-check svg { width:32px; height:32px; stroke:white; fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+    .modal-box h3 { font-family:'Fredoka One',cursive; font-size:1.8rem; color:#1a252f; margin-bottom:10px; }
+    .modal-box p { color:#666; line-height:1.65; margin-bottom:22px; }
+    .modal-close {
+      background:linear-gradient(135deg,#e8453c,#ff6b35); color:white;
+      font-family:'Fredoka One',cursive; font-size:1.1rem;
+      padding:13px 36px; border-radius:50px; border:none; cursor:pointer;
+    }
+
+    @media (max-width:720px) {
+      nav { padding:14px 20px; flex-direction:column; gap:12px; }
+      .nav-links { gap:16px; }
+      .booking-wrap { padding:32px 20px; }
+      .form-row { grid-template-columns:1fr; }
+      .stat-bar-inner { flex-wrap:wrap; }
+      .stat-item { min-width:50%; border-right:none; border-bottom:1px solid #f0f0f0; }
+      .family-text { text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="sky-bg"></div>
+<div class="cloud cloud-1"></div>
+<div class="cloud cloud-2"></div>
+<div class="cloud cloud-3"></div>
+<div class="cloud cloud-4"></div>
+<div class="cloud cloud-5"></div>
+<div class="cloud cloud-6"></div>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav>
+  <a class="logo-lockup" href="#">
+    <!-- LOGO ICON: white badge with clean castle mark -->
+    <svg class="logo-icon-svg" viewBox="0 0 58 58" xmlns="http://www.w3.org/2000/svg">
+      <!-- White rounded badge -->
+      <rect x="0" y="0" width="58" height="58" rx="14" fill="white"/>
+
+      <!-- Left tower -->
+      <rect x="5" y="24" width="12" height="28" rx="3" fill="#ff6b35"/>
+      <!-- Left battlement notches -->
+      <rect x="5"  y="20" width="4" height="7" rx="1.5" fill="#ff6b35"/>
+      <rect x="13" y="20" width="4" height="7" rx="1.5" fill="#ff6b35"/>
+
+      <!-- Right tower -->
+      <rect x="41" y="24" width="12" height="28" rx="3" fill="#ff6b35"/>
+      <!-- Right battlement notches -->
+      <rect x="41" y="20" width="4" height="7" rx="1.5" fill="#ff6b35"/>
+      <rect x="49" y="20" width="4" height="7" rx="1.5" fill="#ff6b35"/>
+
+      <!-- Main castle body -->
+      <rect x="14" y="32" width="30" height="20" rx="3" fill="#e8453c"/>
+
+      <!-- Inflatable dome/arch over body -->
+      <path d="M14,32 Q14,14 29,10 Q44,14 44,32 Z" fill="#e8453c"/>
+      <!-- Dome highlight -->
+      <path d="M18,30 Q18,17 29,13 Q36,15 40,22" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Door -->
+      <rect x="23" y="38" width="12" height="14" rx="3" fill="#ffe566"/>
+
+      <!-- Star on peak -->
+      <polygon points="29,4  30.5,8.5  35,8.5  31.5,11.5  33,16  29,13.5  25,16  26.5,11.5  23,8.5  27.5,8.5"
+               fill="#ffe566"/>
+
+      <!-- Tower windows -->
+      <rect x="8"  y="28" width="6" height="5" rx="1.5" fill="rgba(255,255,255,0.65)"/>
+      <rect x="44" y="28" width="6" height="5" rx="1.5" fill="rgba(255,255,255,0.65)"/>
+    </svg>
+    <!-- WORDMARK -->
+    <div class="logo-wordmark">
+      <span class="wm-eyebrow">Family Owned</span>
+      <span class="wm-name">Premier Party</span>
+      <span class="wm-tag">Inflatables</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#rentals">Rentals</a></li>
+    <li><a href="#booking">Book Now</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <!-- Floating color blobs -->
+  <div class="hero-deco">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <!-- Frosted glass card -->
+  <div class="hero-card">
+    <div class="hero-tag">
+      <span class="tag-dot"></span>
+      Serving Families, Schools &amp; Companies
+    </div>
+    <h1>Make Every Event<br><span>Unforgettable</span></h1>
+    <p class="hero-sub">Premium inflatables for birthdays, school field days, corporate picnics, and every celebration in between. We deliver, set up, and handle everything.</p>
+    <div class="family-badge">Family Owned &amp; Operated</div>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-red">Book Your Event</a>
+      <a href="#rentals" class="btn-outline">See Our Rentals</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Family Owned</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Inflatable Options</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Days a Week</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5★</div>
+      <div class="stat-label">Service Guaranteed</div>
+    </div>
+  </div>
+</div>
+
+<div class="stripe"></div>
+
+<!-- ============================================================
+     RENTALS
+     ============================================================ -->
+<section id="rentals">
+  <div class="section-head">
+    <h2>Our <span>Inflatable</span> Rentals</h2>
+    <p class="sub">Something for every event — click any item to get started</p>
+  </div>
+  <div class="rentals-grid">
+
+    <!-- Classic Bounce House -->
+    <div class="rental-card">
+      <div class="card-img-wrap">
+        <img class="card-img"
+          src="https://images.pexels.com/photos/296308/pexels-photo-296308.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop"
+          alt="Kids bouncing in a colorful inflatable castle" loading="lazy"/>
+        <span class="card-badge">Most Popular</span>
+      </div>
+      <div class="card-body">
+        <h3>Classic Bounce House</h3>
+        <p>A spacious, vibrant inflatable bounce house — the centerpiece of any celebration. Safe, clean, and perfect for kids of all ages.</p>
+        <div class="card-features">
+          <span class="chip">All Ages</span>
+          <span class="chip">Spacious Interior</span>
+          <span class="chip">Safe &amp; Clean</span>
+        </div>
+        <button class="book-btn" onclick="selectAndBook('Classic Bounce House')">Reserve This Rental</button>
+      </div>
+    </div>
+
+    <!-- Water Slide -->
+    <div class="rental-card">
+      <div class="card-img-wrap">
+        <img class="card-img"
+          src="https://images.pexels.com/photos/6379672/pexels-photo-6379672.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop"
+          alt="Colorful inflatable water slide with turrets" loading="lazy"/>
+        <span class="card-badge">Summer Favorite</span>
+      </div>
+      <div class="card-body">
+        <h3>Water Slide Combo #79</h3>
+        <p>A massive 23 x 11 x 16 ft inflatable water slide combo. Guaranteed to keep guests cool and having a blast all day.</p>
+        <div class="card-features">
+          <span class="chip">23 x 11 x 16 ft</span>
+          <span class="chip">Water Slide</span>
+          <span class="chip">Bounce Area</span>
+        </div>
+        <button class="book-btn" onclick="selectAndBook('Water Slide Combo #79')">Reserve This Rental</button>
+      </div>
+    </div>
+
+    <!-- Mechanical Bull (single option) -->
+    <div class="rental-card">
+      <div class="card-img-wrap">
+        <img class="card-img"
+          src="https://images.pexels.com/photos/1124079/pexels-photo-1124079.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop"
+          alt="Person riding a mechanical bull at an outdoor event" loading="lazy"/>
+        <span class="card-badge">Crowd Pleaser</span>
+      </div>
+      <div class="card-body">
+        <h3>Mechanical Bull</h3>
+        <p>Realistic cowhide mechanical bull with LED eyes, smoke chamber, and mooing sound. Guaranteed showstopper for any event. Includes bed, blower, control &amp; carry bag.</p>
+        <div class="card-features">
+          <span class="chip">LED Eyes</span>
+          <span class="chip">Smoke Chamber</span>
+          <span class="chip">Mooing Sound</span>
+          <span class="chip">Full Kit Included</span>
+        </div>
+        <button class="book-btn" onclick="selectAndBook('Mechanical Bull')">Reserve This Rental</button>
+      </div>
+    </div>
+
+    <!-- Up and Down -->
+    <div class="rental-card">
+      <div class="card-img-wrap">
+        <img class="card-img"
+          src="https://images.pexels.com/photos/7551406/pexels-photo-7551406.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop"
+          alt="Group playing an inflatable party game outdoors" loading="lazy"/>
+        <span class="card-badge">Group Activity</span>
+      </div>
+      <div class="card-body">
+        <h3>Up &amp; Down Game</h3>
+        <p>The ultimate last-one-standing challenge. Up to 8 players on a 19.68 ft octagon pad dodge the spinning arm to win — perfect for all ages.</p>
+        <div class="card-features">
+          <span class="chip">Up to 8 Players</span>
+          <span class="chip">19.68 ft Diameter</span>
+          <span class="chip">Interactive</span>
+        </div>
+        <button class="book-btn" onclick="selectAndBook('Up & Down Game')">Reserve This Rental</button>
+      </div>
+    </div>
+
+    <!-- Super Gladiador -->
+    <div class="rental-card">
+      <div class="card-img-wrap">
+        <img class="card-img"
+          src="https://images.pexels.com/photos/30685195/pexels-photo-30685195/free-photo-of-child-climbing-on-inflatable-indoor-play-area.jpeg?auto=compress&cs=tinysrgb&w=700&h=440&fit=crop"
+          alt="Child on inflatable play area" loading="lazy"/>
+        <span class="card-badge">3-in-1 Fun</span>
+      </div>
+      <div class="card-body">
+        <h3>Super Gladiator 3-in-1</h3>
+        <p>Three exciting challenges packed into one inflatable arena. Perfect for schools, company events, and anyone who loves healthy competition.</p>
+        <div class="card-features">
+          <span class="chip">3 Challenges</span>
+          <span class="chip">Great for Teams</span>
+          <span class="chip">High Energy</span>
+        </div>
+        <button class="book-btn" onclick="selectAndBook('Super Gladiator 3-in-1 #355')">Reserve This Rental</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     FAMILY OWNED BANNER
+     ============================================================ -->
+<div class="family-banner">
+  <div class="family-banner-inner">
+    <div class="family-icon-circle">
+      <!-- Heart / home icon -->
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.53L12 21.35z"/>
+      </svg>
+    </div>
+    <div class="family-text">
+      <h3>Proudly Family Owned &amp; Operated</h3>
+      <p>When you book with Premier Party Inflatables, you are supporting a local family business.<br>We treat every event like it is our own — because to us, it is.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     WHY PREMIER
+     ============================================================ -->
+<div class="why-section">
+  <div class="section-head">
+    <h2>Why Choose <span>Premier?</span></h2>
+    <p class="sub">We handle everything so you can enjoy the moment</p>
+  </div>
+  <div class="why-grid">
+
+    <div class="why-card">
+      <div class="why-icon-wrap">
+        <!-- House / family icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+        </svg>
+      </div>
+      <h3>Family Parties</h3>
+      <p>Birthdays, quinceañeras, backyard cookouts — we bring the fun straight to your door and make your celebration one to remember.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon-wrap">
+        <!-- School / academic icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3L1 9l4 2.18V17h2v-4.82l2 1.09V17c0 1.1 1.34 2 3 2s3-.9 3-2v-3.73l3-1.64V17h2v-5.82L23 9 12 3zm0 2.26L20.39 9 12 13.27 3.61 9 12 5.26z"/>
+        </svg>
+      </div>
+      <h3>Schools &amp; Orgs</h3>
+      <p>Field days, carnivals, and fundraisers — safe, supervised, and perfectly suited for students of all ages.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon-wrap">
+        <!-- Office building icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z"/>
+        </svg>
+      </div>
+      <h3>Company Events</h3>
+      <p>Corporate picnics and team celebrations elevated with premium, professional inflatables your guests will talk about.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon-wrap">
+        <!-- Delivery truck icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+        </svg>
+      </div>
+      <h3>Delivery &amp; Setup</h3>
+      <p>We deliver, inflate, and set up everything — then come back to take it all down. You focus on the party, not the logistics.</p>
+    </div>
+
+    <div class="why-card">
+      <div class="why-icon-wrap">
+        <!-- Shield / safety icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+        </svg>
+      </div>
+      <h3>Safety First</h3>
+      <p>All our inflatables are regularly inspected, cleaned, and maintained to the highest standards so your guests can play with peace of mind.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     BOOKING
+     ============================================================ -->
+<section class="booking-section" id="booking">
+  <div class="section-head">
+    <h2>Reserve Your <span>Rental</span></h2>
+    <p class="sub">Fill out the form and we will get back to you shortly</p>
+  </div>
+  <div class="booking-wrap">
+    <form id="bookingForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" name="name" placeholder="John Smith" required/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="(555) 000-0000" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="your@email.com" required/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Event Date</label>
+          <input type="date" name="date" id="dateInput" required/>
+        </div>
+        <div class="form-group">
+          <label>Start Time</label>
+          <input type="time" name="time" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Inflatable Selection</label>
+        <select name="inflatable" id="inflatableSelect" required>
+          <option value="">-- Select a rental --</option>
+          <option>Classic Bounce House</option>
+          <option>Water Slide Combo #79</option>
+          <option>Mechanical Bull</option>
+          <option>Up &amp; Down Game</option>
+          <option>Super Gladiator 3-in-1 #355</option>
+          <option>Multiple items — I will describe below</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Event Type</label>
+        <select name="event_type">
+          <option value="">-- Select event type --</option>
+          <option>Birthday Party</option>
+          <option>School Event</option>
+          <option>Company / Corporate Event</option>
+          <option>Church / Community Event</option>
+          <option>Quinceañera</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Event Address</label>
+        <input type="text" name="address" placeholder="123 Main St, City, State" required/>
+      </div>
+      <div class="form-group">
+        <label>Additional Details</label>
+        <textarea name="message" placeholder="Number of guests, yard size, any questions or special requests..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Booking Request</button>
+      <p class="form-note">We respond within a few hours. Prefer to call? Reach us at <a href="tel:4704173003">(470) 417-3003</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- AREAS -->
+<div class="areas-bar">
+  <h3>Service Areas</h3>
+  <div class="area-chips">
+    <span class="area-chip">Atlanta, GA</span>
+    <span class="area-chip">Surrounding Metro Areas</span>
+    <span class="area-chip">Contact us to confirm your location</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<div class="contact-section" id="contact">
+  <h2>Get In <span>Touch</span></h2>
+  <p class="contact-sub">We are available 7 days a week — call, text, or send us a message</p>
+  <div class="contact-items">
+    <div class="contact-item">
+      <div class="ci-dot">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      </div>
+      <div class="ci-label">
+        <span>Call or Text</span>
+        <a href="tel:4704173003">(470) 417-3003</a>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-dot">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <div class="ci-label">
+        <span>Email Us</span>
+        <a href="mailto:mjuniorruiz23@gmail.com">mjuniorruiz23@gmail.com</a>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-dot">
+        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+      </div>
+      <div class="ci-label">
+        <span>Availability</span>
+        <strong>7 Days a Week</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 <strong>Premier Party Inflatables</strong> &mdash; Family Owned &amp; Operated &mdash; All Rights Reserved</p>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div id="successModal">
+  <div class="modal-box">
+    <div class="m-check">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>Request Sent!</h3>
+    <p>Thank you for reaching out! Your booking request has been submitted. We will be in touch within a few hours to confirm all the details for your event.</p>
+    <button class="modal-close" onclick="document.getElementById('successModal').classList.remove('show')">Sounds Good</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById('dateInput').min = new Date().toISOString().split('T')[0];
+
+  function selectAndBook(item) {
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      const sel = document.getElementById('inflatableSelect');
+      const key = item.toLowerCase().replace(/[^a-z0-9 ]/g,' ').trim().split(' ')[0];
+      for (let opt of sel.options) {
+        if (opt.text.toLowerCase().includes(key)) { sel.value = opt.value; break; }
+      }
+    }, 700);
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const subject = encodeURIComponent('Booking Request — ' + d.get('name') + ' — ' + d.get('date'));
+    const body = encodeURIComponent(
+      'NEW BOOKING REQUEST\n' +
+      '━━━━━━━━━━━━━━━━━━━━━━\n' +
+      'Name:        ' + d.get('name')       + '\n' +
+      'Phone:       ' + d.get('phone')      + '\n' +
+      'Email:       ' + d.get('email')      + '\n' +
+      'Event Date:  ' + d.get('date')       + '\n' +
+      'Start Time:  ' + d.get('time')       + '\n' +
+      'Inflatable:  ' + d.get('inflatable') + '\n' +
+      'Event Type:  ' + d.get('event_type') + '\n' +
+      'Address:     ' + d.get('address')    + '\n' +
+      '━━━━━━━━━━━━━━━━━━━━━━\n' +
+      'Details:\n'  + d.get('message')
+    );
+    window.location.href = 'mailto:mjuniorruiz23@gmail.com?subject=' + subject + '&body=' + body;
+    setTimeout(() => { e.target.reset(); document.getElementById('successModal').classList.add('show'); }, 600);
+  }
+</script>
+
+</body>
+</html>
